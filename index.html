@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Protocole – L'actualité politique expliquée</title>
+<meta name="description" content="Le Protocole : la politique américaine et mondiale en français, avec le son original. Chaque citation est vraie. Chaque chiffre a une source.">
+<meta property="og:title" content="Le Protocole">
+<meta property="og:description" content="L'actualité politique expliquée. Avec les faits. Sans commentaire.">
+<meta property="og:image" content="assets/banner.jpg">
+<link rel="icon" href="assets/favicon.png">
+<style>
+:root{--bg:#0b1218;--panel:#111c25;--line:#1f2d38;--text:#eef2f5;--muted:#9fb0bd;--red:#e10600;--gold:#f2b632}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Inter","Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.cond{font-family:"Oswald","Bebas Neue","Arial Narrow",Impact,sans-serif;font-stretch:condensed;text-transform:uppercase;letter-spacing:.02em}
+header{position:sticky;top:0;z-index:10;background:rgba(11,18,24,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800}
+.brand img{width:40px;height:40px;border-radius:50%}
+.brand span{font-size:22px}
+nav a{margin-left:22px;text-decoration:none;color:var(--muted);font-size:15px}
+nav a:hover{color:var(--text)}
+.hero{position:relative;border-bottom:1px solid var(--line)}
+.hero img.banner{display:block;width:100%;height:auto;max-height:520px;object-fit:cover}
+.hero-text{padding:36px 0 40px}
+.kicker{color:var(--red);font-weight:800;font-size:14px;letter-spacing:.12em}
+h1{font-size:clamp(32px,5vw,56px);line-height:1.05;margin:10px 0 14px}
+.lead{font-size:19px;color:var(--muted);max-width:760px;margin:0 0 26px}
+.btn{display:inline-block;padding:12px 22px;border-radius:6px;font-weight:700;text-decoration:none;margin:0 10px 10px 0}
+.btn.red{background:var(--red);color:#fff}
+.btn.ghost{border:1px solid var(--line);background:var(--panel)}
+.ticker{background:#000;border-top:2px solid var(--red);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap}
+.ticker .tag{display:inline-block;background:var(--red);color:#fff;padding:9px 14px;font-weight:800;position:relative;z-index:2}
+.ticker .track{display:inline-block;padding-left:100%;animation:scroll 40s linear infinite;font-weight:600;font-size:14px}
+.ticker .track b{color:var(--red);margin:0 14px}
+@keyframes scroll{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.ticker .track{animation:none;padding-left:20px}}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(26px,3.4vw,38px);margin:6px 0 24px}
+.latest{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center}
+.player{position:relative;aspect-ratio:16/9;background:#000 center/cover;border-radius:8px;overflow:hidden;cursor:pointer;border:1px solid var(--line)}
+.player .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.player .play i{width:74px;height:52px;background:var(--red);border-radius:12px;display:flex;align-items:center;justify-content:center}
+.player .play i:after{content:"";border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.meta{color:var(--red);font-weight:800;font-size:13px;letter-spacing:.08em}
+.latest h3{font-size:26px;line-height:1.15;margin:8px 0 12px}
+.small{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px}
+.stat b{display:block;font-size:40px;color:var(--text)}
+.stat span{color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.filters button{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer}
+.filters button.on{background:var(--red);border-color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000}
+.card div{padding:14px 16px 18px}
+.card h4{margin:6px 0 0;font-size:17px;line-height:1.3}
+.card:hover{border-color:var(--red)}
+.empty{color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:8px;padding:28px;text-align:center}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px}
+.step b{color:var(--red);font-size:30px}
+.step h4{margin:6px 0 8px;font-size:19px}
+.step p{margin:0;color:var(--muted)}
+.principles{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.pr{border-left:3px solid var(--red);padding:4px 0 4px 18px}
+.pr h4{margin:0 0 6px;font-size:18px}
+.pr p{margin:0;color:var(--muted)}
+.motto{font-size:22px;margin:-6px 0 30px;color:var(--gold);font-weight:700}
+.cta{text-align:center}
+footer{padding:30px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media (max-width:860px){.latest,.principles{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr}nav{display:none}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="assets/logo.png" alt="Logo Le Protocole"><span class="cond">Le Protocole</span></a>
+    <nav>
+      <a href="#derniere">Dernier épisode</a>
+      <a href="#episodes">Épisodes</a>
+      <a href="#methode">Notre méthode</a>
+      <a href="#principes">Nos principes</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <img class="banner" src="assets/banner.jpg" alt="Le Protocole – L'actualité politique expliquée. Avec les faits. Sans commentaire.">
+  <div class="wrap hero-text">
+    <div class="kicker">LA POLITIQUE AMÉRICAINE EN FRANÇAIS</div>
+    <h1 class="cond">Ce qui a vraiment été dit à Washington.</h1>
+    <p class="lead">De longs extraits de la Maison-Blanche, du Congrès et du Sénat, en version originale, traduits et remis dans leur contexte. Ce que Trump promet, ce qu'il fait, et ce que cela change pour la France et l'Europe.</p>
+    <a class="btn red" id="subBtn" href="#" target="_blank" rel="noopener">S'abonner sur YouTube</a>
+    <a class="btn ghost" href="#derniere">Voir le dernier épisode</a>
+  </div>
+</div>
+
+<div class="ticker" aria-hidden="true">
+  <span class="tag cond">Le Protocole</span><span class="track">SON ORIGINAL DE LA MAISON-BLANCHE, DU CONGRÈS ET DU SÉNAT <b>+++</b> CHAQUE TRADUCTION VÉRIFIÉE MOT À MOT <b>+++</b> CE QUE ÇA CHANGE POUR LA FRANCE ET L'EUROPE <b>+++</b> DE NOUVEAUX ÉPISODES CHAQUE JOUR <b>+++</b></span>
+</div>
+
+<section id="derniere">
+  <div class="wrap">
+    <div class="kicker">DERNIER ÉPISODE</div>
+    <div id="latest"></div>
+    <div class="stats">
+      <div class="stat"><b id="statCount">0</b><span>épisodes publiés</span></div>
+      <div class="stat"><b>12–16</b><span>minutes par épisode, avec le son original</span></div>
+      <div class="stat"><b>0</b><span>cookie et traceur sur ce site</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="episodes">
+  <div class="wrap">
+    <div class="kicker">TOUS LES ÉPISODES</div>
+    <h2 class="cond">Chaque jour, un nouveau dossier.</h2>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+    <p style="margin-top:24px"><a class="btn ghost" id="moreBtn" href="#" style="display:none">Afficher plus</a> <a class="btn ghost" id="allYt" href="#" target="_blank" rel="noopener">Tous les épisodes sur YouTube</a></p>
+  </div>
+</section>
+
+<section id="methode">
+  <div class="wrap">
+    <div class="kicker">NOTRE MÉTHODE</div>
+    <h2 class="cond">Du son original à l'épisode.</h2>
+    <div class="steps">
+      <div class="step"><b>01</b><h4>La source</h4><p>Nous cherchons l'enregistrement lui-même : audition, conférence de presse, meeting. Pas le résumé.</p></div>
+      <div class="step"><b>02</b><h4>Le contexte</h4><p>Qu'est-ce qui a été dit, promis avant, décidé après ? Avec la date et la source.</p></div>
+      <div class="step"><b>03</b><h4>La vérification</h4><p>Chaque citation est comparée à la transcription, chaque chiffre à sa source. Ce qui n'est pas prouvé, nous le disons.</p></div>
+      <div class="step"><b>04</b><h4>L'épisode</h4><p>Le son original avec la traduction française, et une question : qu'est-ce que ça change pour la France et l'Europe ?</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="principes">
+  <div class="wrap">
+    <div class="kicker">NOS PRINCIPES</div>
+    <h2 class="cond">Les faits d'abord. Toujours sourcés.</h2>
+    <p class="motto">Chaque citation est vraie. Chaque chiffre a une source.</p>
+    <div class="principles">
+      <div class="pr"><h4>Des citations intactes.</h4><p>Nous ne coupons jamais une citation jusqu'à lui faire dire autre chose. Chaque extrait est vérifié mot à mot avec la transcription, traduction comprise.</p></div>
+      <div class="pr"><h4>Les faits et l'analyse sont séparés.</h4><p>Ce que nous montrons comme un fait est prouvé. Quand c'est notre lecture, nous le disons clairement.</p></div>
+      <div class="pr"><h4>Pas d'insultes, pas de fausses images.</h4><p>Une critique franche, oui. Des surnoms, des montages par IA ou des accusations sans preuve, non. Les images d'illustration sont signalées comme telles.</p></div>
+      <div class="pr"><h4>Les erreurs sont corrigées.</h4><p>Si nous nous trompons, nous le corrigeons de façon visible dans la description de la vidéo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2 class="cond">Ne ratez aucun épisode.</h2>
+    <p class="lead" style="margin:0 auto 24px">Abonnez-vous à la chaîne et activez la cloche. Les extraits courts sont aussi sur Facebook.</p>
+    <a class="btn red" id="subBtn2" href="#" target="_blank" rel="noopener">S'abonner sur YouTube</a>
+    <a class="btn ghost" id="fbBtn" href="#" target="_blank" rel="noopener">Facebook</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Le Protocole</span>
+    <span>Sans cookie, sans traceur. Les vidéos YouTube ne se chargent qu'après un clic.</span>
+  </div>
+</footer>
+
+<script>
+// ===== À REMPLIR : vos liens =====
+const CONFIG = {
+  youtube: "https://www.youtube.com/@LeProtocole",   // lien de votre chaîne
+  facebook: "https://www.facebook.com/",             // lien de votre page Facebook
+  perPage: 9
+};
+// ==================================
+
+const CATS = ["Tous","Ukraine & Russie","NATO & Europe","Iran & Moyen-Orient","États-Unis & élections","Autres"];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = d => new Date(d).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"}).toUpperCase();
+const thumb = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+
+["subBtn","subBtn2","allYt"].forEach(id => $("#"+id).href = CONFIG.youtube + "?sub_confirmation=1");
+$("#allYt").href = CONFIG.youtube + "/videos";
+$("#fbBtn").href = CONFIG.facebook;
+$("#yr").textContent = new Date().getFullYear();
+
+let all = [], cat = "Tous", shown = CONFIG.perPage;
+
+function renderLatest(){
+  const el = $("#latest");
+  if(!all.length){ el.innerHTML = '<h2 class="cond">Premier épisode très bientôt.</h2><div class="empty">Les épisodes apparaîtront ici automatiquement dès leur publication sur YouTube.</div>'; return; }
+  const v = all[0];
+  el.innerHTML = `<div class="latest">
+    <div class="player" id="player" style="background-image:url('${thumb(v.id)}')" role="button" aria-label="Lire la vidéo"><div class="play"><i></i></div></div>
+    <div><div class="meta">${fmt(v.date)} · ${esc(v.cat).toUpperCase()}</div>
+    <h3 class="cond">${esc(v.title)}</h3><p class="small">${esc(v.summary||"")}</p>
+    <a class="btn red" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">Ouvrir sur YouTube</a>
+    <p class="small">La vidéo n'est chargée depuis YouTube qu'après un clic.</p></div></div>`;
+  $("#player").onclick = function(){ this.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${esc(v.title)}"></iframe>`; this.onclick=null; };
+}
+
+function renderGrid(){
+  const list = cat==="Tous" ? all : all.filter(v => v.cat===cat);
+  const g = $("#grid");
+  if(!list.length){ g.innerHTML = '<div class="empty">Aucun épisode dans cette catégorie pour le moment.</div>'; $("#moreBtn").style.display="none"; return; }
+  g.innerHTML = list.slice(0,shown).map(v => `<a class="card" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">
+    <img loading="lazy" src="${thumb(v.id)}" alt=""><div><div class="meta">${fmt(v.date).replace(/ \d{4}$/,"")} · ${esc(v.cat).toUpperCase()}</div><h4>${esc(v.title)}</h4></div></a>`).join("");
+  $("#moreBtn").style.display = list.length>shown ? "inline-block" : "none";
+}
+
+function renderFilters(){
+  $("#filters").innerHTML = CATS.map(c => `<button class="${c===cat?"on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+  document.querySelectorAll("#filters button").forEach(b => b.onclick = () => { cat=b.dataset.c; shown=CONFIG.perPage; renderFilters(); renderGrid(); });
+}
+
+$("#moreBtn").onclick = e => { e.preventDefault(); shown += CONFIG.perPage; renderGrid(); };
+
+fetch("episodes.json",{cache:"no-store"}).then(r=>r.json()).catch(()=>[]).then(data => {
+  all = (Array.isArray(data)?data:[]).sort((a,b)=>new Date(b.date)-new Date(a.date));
+  $("#statCount").textContent = all.length;
+  renderLatest(); renderFilters(); renderGrid();
+});
+</script>
+</body>
+</html>
