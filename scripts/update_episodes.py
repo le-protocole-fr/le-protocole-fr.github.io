@@ -3,7 +3,7 @@
 Set CHANNEL_ID (starts with UC...) as a repository variable or edit below."""
 import json, os, re, urllib.request, xml.etree.ElementTree as ET
 
-CHANNEL_ID = os.environ.get("CHANNEL_ID", "").strip()
+CHANNEL_ID = os.environ.get("CHANNEL_ID", "").strip() or "UCgVR96QlJo3IdZPCPi0jHKg"
 OUT = os.path.join(os.path.dirname(__file__), "..", "episodes.json")
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015",
       "media": "http://search.yahoo.com/mrss/"}
