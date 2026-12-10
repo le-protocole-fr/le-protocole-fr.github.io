@@ -162,7 +162,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <section class="cta">
   <div class="wrap">
     <h2 class="cond">Ne ratez aucun épisode.</h2>
-    <p class="lead" style="margin:0 auto 24px">Abonnez-vous à la chaîne et activez la cloche. Les extraits courts sont aussi sur Facebook.</p>
+    <p class="lead" style="margin:0 auto 24px">Abonnez-vous à la chaîne et activez la cloche. </p>
     <a class="btn red" id="subBtn2" href="#" target="_blank" rel="noopener">S'abonner sur YouTube</a>
     <a class="btn ghost" id="fbBtn" href="#" target="_blank" rel="noopener">Facebook</a>
   </div>
@@ -179,7 +179,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 // ===== À REMPLIR : vos liens =====
 const CONFIG = {
   youtube: "https://www.youtube.com/@LeProtocole",   // lien de votre chaîne
-  facebook: "https://www.facebook.com/",             // lien de votre page Facebook
+  facebook: "",                                      // lien de votre page Facebook (vide = bouton caché)
   perPage: 9
 };
 // ==================================
@@ -192,7 +192,7 @@ const thumb = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 
 ["subBtn","subBtn2","allYt"].forEach(id => $("#"+id).href = CONFIG.youtube + "?sub_confirmation=1");
 $("#allYt").href = CONFIG.youtube + "/videos";
-$("#fbBtn").href = CONFIG.facebook;
+if (CONFIG.facebook) { $("#fbBtn").href = CONFIG.facebook; } else { $("#fbBtn").style.display = "none"; }
 $("#yr").textContent = new Date().getFullYear();
 
 let all = [], cat = "Tous", shown = CONFIG.perPage;
